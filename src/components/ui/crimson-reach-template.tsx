@@ -1407,7 +1407,7 @@ import React, { useState, useEffect, useRef } from "react";
       const [workFilter, setWorkFilter] = useState("All");
       const [activeProjectIndex, setActiveProjectIndex] = useState(0);
       const [authorPhoto, setAuthorPhoto] = useState("/images/author.jpg");
-      const [photoError, setPhotoError] = useState(true);
+      const [photoError, setPhotoError] = useState(false);
       const [tourPhotos, setTourPhotos] = useState({
         "02": "/images/tour/jairosoft-jit.jpg",
         "03": "/images/tour/lunch-buffet101.jpg",
