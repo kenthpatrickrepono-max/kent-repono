@@ -222,24 +222,6 @@ import React, { useState, useEffect, useRef } from "react";
       {
         id: "02",
         type: "Certificate",
-        date: "Dec 2026",
-        title: "Introduction to Data Science",
-        issuer: "Cisco Networking Academy",
-        description: "What data science is, how data is collected and analyzed, and where it gets used.",
-        style: "cisco",
-      },
-      {
-        id: "03",
-        type: "Course badge",
-        date: "Dec 2026",
-        title: "AI Fluency: Framework and foundations",
-        issuer: "Claude Academy",
-        description: "Working with AI effectively, efficiently, and responsibly.",
-        style: "claude",
-      },
-      {
-        id: "04",
-        type: "Certificate",
         date: "Nov 25, 2026",
         title: "Davao Day Tour Immersion",
         issuer: "Jairosoft, Inc. & PLDT VITRO, Inc.",
@@ -247,7 +229,7 @@ import React, { useState, useEffect, useRef } from "react";
         style: "tour",
       },
       {
-        id: "05",
+        id: "03",
         type: "Certificate",
         date: "Oct 2026",
         title: "Frontend Web Architecture",
@@ -2385,7 +2367,7 @@ import React, { useState, useEffect, useRef } from "react";
                     </div>
                     <div className="flex justify-between">
                       <span className="text-stone-400">Certificates</span>
-                      <span>5 Verified Credentials</span>
+                      <span>3 Verified Credentials</span>
                     </div>
                   </div>
                 </div>
