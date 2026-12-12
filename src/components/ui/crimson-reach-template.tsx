@@ -213,29 +213,11 @@ import React, { useState, useEffect, useRef } from "react";
       {
         id: "01",
         type: "Certificate",
-        date: "May 2026",
-        title: "Networking Basics",
-        issuer: "Cisco Networking Academy",
-        description: "How networks are built, IP addressing, and how devices communicate.",
-        style: "cisco",
-      },
-      {
-        id: "02",
-        type: "Certificate",
         date: "Nov 25, 2026",
         title: "Davao Day Tour Immersion",
         issuer: "Jairosoft, Inc. & PLDT VITRO, Inc.",
         description: "Full-day industry immersion on Agile enterprise engineering and Tier-III data center operations.",
         style: "tour",
-      },
-      {
-        id: "03",
-        type: "Certificate",
-        date: "Oct 2026",
-        title: "Frontend Web Architecture",
-        issuer: "Holy Cross of Davao College · BSIT",
-        description: "Component architecture, responsive UI systems, and modern React & Next.js development.",
-        style: "cisco",
       },
     ];
 
@@ -2367,7 +2349,7 @@ import React, { useState, useEffect, useRef } from "react";
                     </div>
                     <div className="flex justify-between">
                       <span className="text-stone-400">Certificates</span>
-                      <span>3 Verified Credentials</span>
+                      <span>1 Verified Credential</span>
                     </div>
                   </div>
                 </div>
