@@ -1403,6 +1403,7 @@ import React, { useState, useEffect, useRef } from "react";
       const [authorPhoto, setAuthorPhoto] = useState("/images/author.jpg");
       const [photoError, setPhotoError] = useState(false);
       const [tourPhotos, setTourPhotos] = useState({
+        "01": "/images/tour/hcdc-campus.jpg",
         "02": "/images/tour/jairosoft-jit.jpg",
         "03": "/images/tour/lunch-buffet101.jpg",
         "04": "/images/tour/vitro-davao.jpg",
