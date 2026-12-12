@@ -163,24 +163,18 @@ import React, { useState, useEffect, useRef } from "react";
       },
       {
         num: "02",
-        category: "Back end",
-        tools: "Node.js, Express, MongoDB, PostgreSQL",
-        description: "REST APIs and the databases behind them.",
-      },
-      {
-        num: "03",
         category: "Mobile",
         tools: "React Native (Expo), Java for Android",
         description: "So far a retail POS app and an Android savings tracker.",
       },
       {
-        num: "04",
+        num: "03",
         category: "UI / UX",
         tools: "Figma, prototyping",
         description: "Wireframes and clickable prototypes before any code gets written.",
       },
       {
-        num: "05",
+        num: "04",
         category: "AI & automation",
         tools: "ChatGPT, Claude, LangChain, n8n, Make, Zapier",
         description: "Prompting, small AI features, and workflows that take over repetitive tasks.",
