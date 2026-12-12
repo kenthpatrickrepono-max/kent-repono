@@ -214,10 +214,11 @@ import React, { useState, useEffect, useRef } from "react";
         id: "01",
         type: "Certificate",
         date: "Nov 25, 2026",
-        title: "Davao Day Tour Immersion",
-        issuer: "Jairosoft, Inc. & PLDT VITRO, Inc.",
+        title: "CERTIFICATE OF COMPLETION",
+        issuer: "World of Adventures · Jairosoft, Inc. & PLDT VITRO, Inc.",
         description: "Full-day industry immersion on Agile enterprise engineering and Tier-III data center operations.",
         style: "tour",
+        image: "/images/certificates/davao-tour-certificate.jpg",
       },
     ];
 
@@ -1364,144 +1365,6 @@ import React, { useState, useEffect, useRef } from "react";
       );
     }
 
-    function GitHubContributionsCard({ dark }) {
-      const [hoveredCell, setHoveredCell] = useState(null);
-
-      const months = [
-        { label: "Dec", col: 0 },
-        { label: "Jan", col: 5 },
-        { label: "Feb", col: 9 },
-        { label: "Mar", col: 14 },
-        { label: "Apr", col: 19 },
-        { label: "May", col: 23 },
-        { label: "Jun", col: 28 },
-        { label: "Jul", col: 32 },
-        { label: "Aug", col: 37 },
-        { label: "Sep", col: 41 },
-        { label: "Oct", col: 45 },
-      ];
-
-      const activeMap = {
-        "6-0": 3,
-        "1-9": 2,
-        "2-11": 4,
-        "6-12": 3,
-        "4-15": 3,
-        "6-16": 1,
-        "6-17": 2,
-        "1-22": 1,
-        "2-23": 2,
-      };
-
-      const getCellColor = (level) => {
-        if (level === 0) {
-          return dark
-            ? "bg-[#161b22] border border-slate-800/70"
-            : "bg-slate-200/80 border border-slate-300/60";
-        }
-        if (level === 1) return "bg-[#0e4429] border border-[#0e4429]";
-        if (level === 2) return "bg-[#006d32] border border-[#006d32]";
-        if (level === 3) return "bg-[#26a641] border border-[#26a641]";
-        return "bg-[#39d353] border border-[#39d353]";
-      };
-
-      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-      return (
-        <div
-          className={`mt-14 rounded-2xl border p-5 sm:p-6 backdrop-blur-md ${
-            dark
-              ? "border-rose-500/30 bg-[#0d0507]/90 text-rose-50"
-              : "border-rose-300 bg-white/95 text-rose-950"
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div className="font-mono-code text-xs flex items-center gap-2">
-              <span className="text-rose-400 font-semibold">GitHub Contributions</span>
-              <span className="text-rose-300/60">· @kenthpatrickrepono-max</span>
-            </div>
-            {hoveredCell ? (
-              <span className="font-mono-code text-[11px] text-amber-400">
-                {hoveredCell.count} contribution{hoveredCell.count === 1 ? "" : "s"} on{" "}
-                {hoveredCell.day}, Week {hoveredCell.col + 1}
-              </span>
-            ) : (
-              <span className="font-mono-code text-[11px] text-rose-300/60">
-                Dec 2025 – Oct 2026
-              </span>
-            )}
-          </div>
-
-          <div className="overflow-x-auto pb-2">
-            <div className="min-w-[680px]">
-              <div className="grid grid-cols-[36px_repeat(48,minmax(0,1fr))] gap-[3px] mb-1.5 font-mono-code text-[11px] text-rose-300/70">
-                <div />
-                {Array.from({ length: 48 }).map((_, colIdx) => {
-                  const found = months.find((m) => m.col === colIdx);
-                  return (
-                    <div key={colIdx} className="col-span-1 overflow-visible whitespace-nowrap">
-                      {found ? found.label : ""}
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="space-y-[3px]">
-                {Array.from({ length: 7 }).map((_, rowIdx) => (
-                  <div
-                    key={rowIdx}
-                    className="grid grid-cols-[36px_repeat(48,minmax(0,1fr))] gap-[3px] items-center"
-                  >
-                    <span className="font-mono-code text-[11px] text-rose-300/70 pr-1">
-                      {rowIdx === 1 ? "Mon" : rowIdx === 3 ? "Wed" : rowIdx === 5 ? "Fri" : ""}
-                    </span>
-
-                    {Array.from({ length: 48 }).map((__, colIdx) => {
-                      const key = `${rowIdx}-${colIdx}`;
-                      const level = activeMap[key] || 0;
-                      const count = level === 0 ? 0 : level * 2;
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          onMouseEnter={() =>
-                            setHoveredCell({ day: dayNames[rowIdx], col: colIdx, count })
-                          }
-                          onMouseLeave={() => setHoveredCell(null)}
-                          aria-label={`${count} contributions on ${dayNames[rowIdx]} week ${colIdx + 1}`}
-                          className={`aspect-square w-full rounded-[2px] transition-transform hover:scale-125 ${getCellColor(
-                            level
-                          )}`}
-                        />
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-3 pt-2.5 border-t border-rose-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-rose-300/70">
-            <a
-              href="https://docs.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-rose-300 transition-colors"
-            >
-              Learn how we count contributions
-            </a>
-            <div className="flex items-center gap-1.5">
-              <span>Less</span>
-              {[0, 1, 2, 3, 4].map((lvl) => (
-                <span key={lvl} className={`w-2.5 h-2.5 rounded-[2px] ${getCellColor(lvl)}`} />
-              ))}
-              <span>More</span>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
     export default function CrimsonReachPortfolio() {
       const [isCalibrating, setIsCalibrating] = useState(true);
       const [calProgress, setCalProgress] = useState(0);
@@ -1689,11 +1552,14 @@ import React, { useState, useEffect, useRef } from "react";
         );
       };
 
-      const visibleCertificates = [
-        CERTIFICATES_LIST[certStartIndex % CERTIFICATES_LIST.length],
-        CERTIFICATES_LIST[(certStartIndex + 1) % CERTIFICATES_LIST.length],
-        CERTIFICATES_LIST[(certStartIndex + 2) % CERTIFICATES_LIST.length],
-      ];
+      const visibleCertificates =
+        CERTIFICATES_LIST.length <= 3
+          ? CERTIFICATES_LIST
+          : [
+              CERTIFICATES_LIST[certStartIndex % CERTIFICATES_LIST.length],
+              CERTIFICATES_LIST[(certStartIndex + 1) % CERTIFICATES_LIST.length],
+              CERTIFICATES_LIST[(certStartIndex + 2) % CERTIFICATES_LIST.length],
+            ];
 
       const handleSendMessage = (e) => {
         e.preventDefault();
@@ -2610,7 +2476,6 @@ import React, { useState, useEffect, useRef } from "react";
                 </div>
               </div>
 
-              <GitHubContributionsCard dark={darkMode} />
             </section>
 
             {/* ================= 05 JOURNEY & CERTIFICATES SECTION ================= */}
@@ -2722,38 +2587,50 @@ import React, { useState, useEffect, useRef } from "react";
 
                   <div className="flex items-center gap-3 font-mono-code text-xs">
                     <span className="text-stone-400">
-                      {String(certStartIndex + 1).padStart(2, "0")}–
-                      {String(Math.min(certStartIndex + 3, CERTIFICATES_LIST.length)).padStart(2, "0")}{" "}
-                      / {String(CERTIFICATES_LIST.length).padStart(2, "0")}
+                      {CERTIFICATES_LIST.length <= 1
+                        ? `${String(CERTIFICATES_LIST.length).padStart(2, "0")} / ${String(
+                            CERTIFICATES_LIST.length
+                          ).padStart(2, "0")}`
+                        : `${String(certStartIndex + 1).padStart(2, "0")}–${String(
+                            Math.min(certStartIndex + 3, CERTIFICATES_LIST.length)
+                          ).padStart(2, "0")} / ${String(CERTIFICATES_LIST.length).padStart(2, "0")}`}
                     </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        onClick={handlePrevCerts}
-                        aria-label="Previous certificates"
-                        className={`w-8 h-8 flex items-center justify-center rounded-full border ${
-                          darkMode
-                            ? "border-rose-500/35 hover:border-rose-400"
-                            : "border-rose-300 hover:border-rose-600"
-                        }`}
-                      >
-                        <Icon name="chevronLeft" className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={handleNextCerts}
-                        aria-label="Next certificates"
-                        className={`w-8 h-8 flex items-center justify-center rounded-full border ${
-                          darkMode
-                            ? "border-rose-500/35 hover:border-rose-400"
-                            : "border-rose-300 hover:border-rose-600"
-                        }`}
-                      >
-                        <Icon name="chevronRight" className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                    {CERTIFICATES_LIST.length > 3 && (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={handlePrevCerts}
+                          aria-label="Previous certificates"
+                          className={`w-8 h-8 flex items-center justify-center rounded-full border ${
+                            darkMode
+                              ? "border-rose-500/35 hover:border-rose-400"
+                              : "border-rose-300 hover:border-rose-600"
+                          }`}
+                        >
+                          <Icon name="chevronLeft" className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={handleNextCerts}
+                          aria-label="Next certificates"
+                          className={`w-8 h-8 flex items-center justify-center rounded-full border ${
+                            darkMode
+                              ? "border-rose-500/35 hover:border-rose-400"
+                              : "border-rose-300 hover:border-rose-600"
+                          }`}
+                        >
+                          <Icon name="chevronRight" className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div
+                  className={
+                    visibleCertificates.length === 1
+                      ? "grid grid-cols-1 max-w-lg gap-6"
+                      : "grid grid-cols-1 md:grid-cols-3 gap-6"
+                  }
+                >
                   {visibleCertificates.map((cert) => (
                     <div
                       key={cert.id}
@@ -2764,7 +2641,21 @@ import React, { useState, useEffect, useRef } from "react";
                           : "border-rose-200 bg-white/90 hover:border-rose-600"
                       }`}
                     >
-                      {cert.style === "claude" ? (
+                      {cert.image ? (
+                        <div
+                          className={`aspect-[4/3] w-full rounded-xl overflow-hidden border relative ${
+                            darkMode
+                              ? "bg-[#070506] border-rose-500/25"
+                              : "bg-rose-50/70 border-rose-200"
+                          }`}
+                        >
+                          <img
+                            src={cert.image}
+                            alt={cert.title}
+                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                        </div>
+                      ) : cert.style === "claude" ? (
                         <div className="aspect-[4/3] w-full rounded-xl bg-gradient-to-br from-rose-700 to-amber-900 p-5 flex items-center justify-center relative overflow-hidden">
                           <div className="w-36 h-36 rounded-full bg-black/95 text-rose-100 p-4 flex flex-col items-center justify-center text-center shadow-lg border border-rose-400/50">
                             <span className="font-mono-code text-[7px] uppercase tracking-widest text-amber-400">
@@ -3416,7 +3307,9 @@ import React, { useState, useEffect, useRef } from "react";
               onClick={() => setSelectedCert(null)}
             >
               <div
-                className={`w-full max-w-lg rounded-2xl border p-6 sm:p-8 space-y-5 shadow-[0_0_50px_rgba(225,29,72,0.28)] ${
+                className={`w-full ${
+                  selectedCert.image ? "max-w-2xl" : "max-w-lg"
+                } rounded-2xl border p-6 sm:p-8 space-y-5 shadow-[0_0_50px_rgba(225,29,72,0.28)] ${
                   darkMode
                     ? "border-rose-500/45 bg-[#100609] text-stone-100"
                     : "border-rose-300 bg-white text-stone-900"
@@ -3438,23 +3331,49 @@ import React, { useState, useEffect, useRef } from "react";
                   </button>
                 </div>
 
-                <div
-                  className={`p-6 rounded-xl border text-center space-y-2 ${
-                    darkMode
-                      ? "bg-[#070506] border-rose-500/25"
-                      : "bg-rose-50/70 border-rose-200"
-                  }`}
-                >
-                  <p className="font-mono-code text-[10px] uppercase tracking-widest text-rose-400">
-                    {selectedCert.issuer}
-                  </p>
-                  <p className="text-xs text-stone-400">Awarded to</p>
-                  <p className="font-display font-bold text-2xl">Kenth Repono</p>
-                  <p className="text-xs text-stone-300 max-w-sm mx-auto pt-1">
-                    {selectedCert.description}
-                  </p>
-                  <p className="font-mono-code text-[10px] text-amber-400 pt-3">Issued {selectedCert.date}</p>
-                </div>
+                {selectedCert.image ? (
+                  <div className="space-y-4">
+                    <div
+                      className={`rounded-xl overflow-hidden border ${
+                        darkMode
+                          ? "bg-[#070506] border-rose-500/25"
+                          : "bg-rose-50/70 border-rose-200"
+                      }`}
+                    >
+                      <img
+                        src={selectedCert.image}
+                        alt={selectedCert.title}
+                        className="w-full h-auto max-h-[65vh] object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="text-center space-y-1">
+                      <p className="font-mono-code text-[10px] uppercase tracking-widest text-rose-400">
+                        {selectedCert.issuer}
+                      </p>
+                      <p className="text-xs text-stone-300 max-w-md mx-auto">
+                        {selectedCert.description}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className={`p-6 rounded-xl border text-center space-y-2 ${
+                      darkMode
+                        ? "bg-[#070506] border-rose-500/25"
+                        : "bg-rose-50/70 border-rose-200"
+                    }`}
+                  >
+                    <p className="font-mono-code text-[10px] uppercase tracking-widest text-rose-400">
+                      {selectedCert.issuer}
+                    </p>
+                    <p className="text-xs text-stone-400">Awarded to</p>
+                    <p className="font-display font-bold text-2xl">Kenth Repono</p>
+                    <p className="text-xs text-stone-300 max-w-sm mx-auto pt-1">
+                      {selectedCert.description}
+                    </p>
+                    <p className="font-mono-code text-[10px] text-amber-400 pt-3">Issued {selectedCert.date}</p>
+                  </div>
+                )}
               </div>
             </div>
           )}
