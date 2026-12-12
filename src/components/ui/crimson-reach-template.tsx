@@ -369,7 +369,7 @@ import React, { useState, useEffect, useRef } from "react";
       location: "Talomo, Davao City, Philippines",
       email: "kenth.repono@hcdc.edu.ph",
       altEmail: "kenth.repono@gmail.com",
-      github: "github.com/krepono",
+      github: "github.com/Kent21201",
       summary:
         "Third-year BS Information Technology student at Holy Cross of Davao College focused on building fast, practical web and mobile applications with React, Next.js, TypeScript, Node.js, and React Native, alongside AI-assisted workflow automation.",
       education: [
@@ -1454,7 +1454,7 @@ import React, { useState, useEffect, useRef } from "react";
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div className="font-mono-code text-xs flex items-center gap-2">
               <span className="text-rose-400 font-semibold">GitHub Contributions</span>
-              <span className="text-rose-300/60">· @krepono</span>
+              <span className="text-rose-300/60">· @Kent21201</span>
             </div>
             {hoveredCell ? (
               <span className="font-mono-code text-[11px] text-amber-400">
@@ -3308,12 +3308,12 @@ import React, { useState, useEffect, useRef } from "react";
                   <div className="py-3.5 grid grid-cols-12 gap-3 items-center text-xs">
                     <span className="col-span-4 font-mono-code text-stone-400">GitHub</span>
                     <a
-                      href="https://github.com"
+                      href="https://github.com/Kent21201"
                       target="_blank"
                       rel="noreferrer"
                       className="col-span-8 underline decoration-rose-500 underline-offset-4 hover:text-rose-400"
                     >
-                      @krepono
+                      @Kent21201
                     </a>
                   </div>
 
