@@ -365,83 +365,47 @@ import React, { useState, useEffect, useRef } from "react";
     const PROJECTS = [
       {
         id: "01",
-        filter: "Mobile",
-        meta: "Mobile app — React Native · TypeScript · Firebase",
-        title: "RetailPOS",
+        filter: "Web",
+        meta: "Web app — Barangay Bunawan · Admin Dashboard",
+        title: "Barangay Information System (Admin)",
         description:
-          "Point-of-sale app for retail stores built with Expo (React Native) and TypeScript, backed by Firebase Firestore and Storage, with a fully documented database schema.",
+          "Admin Dashboard for Barangay Bunawan to manage user document requests, complaints, feedback, GCash pending payments, residents, deliveries, riders, and audit history.",
         githubUrl: "https://github.com",
-        previewType: "pos",
+        previewType: "image",
+        image: "/images/projects/barangay-admin.jpg",
       },
       {
         id: "02",
-        filter: "Mobile",
-        meta: "Mobile app — Java · Android · Node.js API · PostgreSQL",
-        title: "Pocket – Savings Goal",
+        filter: "Web",
+        meta: "Web app — Barangay Bunawan · Resident Portal",
+        title: "Barangay Information System (Resident)",
         description:
-          "Native Android app for saving toward a goal: set a target, log contributions, and watch it fill to 100%. Backed by an Express REST API on Render and PostgreSQL on Aiven.",
+          "Resident Portal for requesting barangay documents such as Residency Certificates, specifying purpose, viewing processing fees, and tracking request history.",
         githubUrl: "https://github.com",
-        previewType: "pocket",
+        previewType: "image",
+        image: "/images/projects/barangay-resident.jpg",
       },
       {
         id: "03",
-        filter: "Web",
-        meta: "Web app — React · Express · MySQL",
-        title: "TaskForge",
+        filter: "Small builds",
+        meta: "Hardware / IoT — Arduino · Ultrasonic Sensor · Servo",
+        title: "Automated Smart Gate Model",
         description:
-          "Full-stack task manager with priority levels, a productivity dashboard, search and filters, and dark mode. React + Vite + Tailwind front end, Express API, MySQL storage, Docker-ready.",
+          "Miniature smart home and automated gate prototype using an ultrasonic sensor and servo motor to detect approach and open the gate automatically.",
         githubUrl: "https://github.com",
-        previewType: "taskforge",
+        previewType: "image",
+        image: "/images/projects/arduino-gate-front.jpg",
       },
       {
         id: "04",
-        filter: "Web",
-        meta: "Web app — PHP · JavaScript · CSS",
-        title: "Model 7 Desk Calculator",
-        description:
-          'Calculator with an HTML/CSS front end and a PHP backend that does all the math. Every calculation is saved to a persistent "paper tape" you can browse, clear, or export as CSV.',
-        githubUrl: "https://github.com",
-        previewType: "calculator",
-      },
-      {
-        id: "05",
-        filter: "Web",
-        meta: "Web app — HTML · CSS · JavaScript",
-        title: "Currency Converter",
-        description:
-          "A currency converter built and then redesigned for my Human-Computer Interaction course, focused on a clear, easy-to-use interface.",
-        githubUrl: "https://github.com",
-        previewType: "currency",
-      },
-      {
-        id: "06",
-        filter: "Web",
-        meta: "Web app — React · localStorage",
-        title: "Auth Portal",
-        description:
-          "Login and registration flow in React with success and error feedback, a dashboard after sign-in, and accounts saved in the browser.",
-        githubUrl: "https://github.com",
-        previewType: "auth",
-      },
-      {
-        id: "07",
         filter: "Small builds",
-        meta: "Small build — React · Vite",
-        title: "Stopwatch",
+        meta: "Hardware / IoT — Arduino Uno · Jumper Wiring",
+        title: "Automated Smart Gate — Circuit",
         description:
-          "A stopwatch built with React hooks and Vite, with start, stop, and reset controls.",
+          "Top-down hardware layout of the Arduino microcontroller, jumper wiring, and sensor-to-servo connections powering the automated smart gate prototype.",
         githubUrl: "https://github.com",
-        previewType: "stopwatch",
-      },
-      {
-        id: "08",
-        filter: "Small builds",
-        meta: "Small build — Next.js · Tailwind CSS",
-        title: "IT Tour '26 Field Dossier",
-        description:
-          "Interactive portfolio documenting industry visits to Jairosoft, Inc. and PLDT VITRO, Inc. (November 25, 2026) in Davao City, including field notes and verified certificates.",
-        githubUrl: "https://github.com",
-        previewType: "tour",
+        previewType: "image",
+        image: "/images/projects/arduino-gate-circuit.jpg",
       },
     ];
 
@@ -1200,6 +1164,22 @@ import React, { useState, useEffect, useRef } from "react";
                   <p className="text-[11px] leading-relaxed opacity-80">
                     Enterprise software workflows &amp; Tier-III colocation data center immersion.
                   </p>
+                </div>
+              )}
+
+              {project.previewType === "image" && project.image && (
+                <div
+                  className={`w-full aspect-[16/10] rounded-xl overflow-hidden border shadow-[0_14px_28px_rgba(0,0,0,0.55)] ${
+                    dark
+                      ? "border-rose-500/30 bg-[#0c0406]/95"
+                      : "border-rose-200 bg-white/95"
+                  }`}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               )}
             </div>
@@ -2351,7 +2331,9 @@ import React, { useState, useEffect, useRef } from "react";
               </h2>
 
               <div className="flex flex-wrap items-center gap-2.5 mb-10 font-mono-code text-xs">
-                {["All", "Web", "Mobile", "Small builds"].map((tab) => {
+                {["All", "Web", "Mobile", "Small builds"]
+                  .filter((tab) => tab === "All" || filterCounts[tab] > 0)
+                  .map((tab) => {
                   const active = workFilter === tab;
                   return (
                     <button
