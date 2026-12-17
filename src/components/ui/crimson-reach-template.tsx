@@ -145,15 +145,6 @@ import React, { useState, useEffect, useRef } from "react";
       }
     };
 
-    const CALIBRATION_STEPS = [
-      { code: "STUDIO_INIT", text: "Initializing Crimson Reach Agency Engine v1.0 [Davao City · 7.0731° N]..." },
-      { code: "GRID_SYNC", text: "Calibrating editorial obsidian layout & crimson light fields..." },
-      { code: "CREATIVE_ID", text: "Verifying lead developer: Kenth Repono [BSIT · Year 3]..." },
-      { code: "CASE_STUDIES", text: "Mounting 08 shipped builds, Curriculum Vitae & skill matrix..." },
-      { code: "IMMERSION", text: "Loading Davao Day Tour field dossier: Jairosoft, Inc. & PLDT VITRO..." },
-      { code: "READY", text: "Crimson Reach studio live. Welcome." },
-    ];
-
     const SKILLS_LIST = [
       {
         num: "01",
@@ -1405,12 +1396,12 @@ import React, { useState, useEffect, useRef } from "react";
           setCalProgress((prev) => {
             if (prev >= 100) {
               clearInterval(interval);
-              setTimeout(() => setIsCalibrating(false), 320);
+              setTimeout(() => setIsCalibrating(false), 220);
               return 100;
             }
-            return prev + 4;
+            return prev + 5;
           });
-        }, 55);
+        }, 40);
         return () => clearInterval(interval);
       }, []);
 
@@ -1562,11 +1553,6 @@ import React, { useState, useEffect, useRef } from "react";
         "Small builds": PROJECTS.filter((p) => p.filter === "Small builds").length,
       };
 
-      const visibleStepsCount = Math.max(
-        1,
-        Math.ceil((calProgress / 100) * CALIBRATION_STEPS.length)
-      );
-
       return (
         <div
           className={`min-h-screen w-full overflow-x-hidden transition-colors duration-500 relative font-sans-body ${
@@ -1581,61 +1567,31 @@ import React, { useState, useEffect, useRef } from "react";
           {/* Top-Layer Interactive Crimson Silk Pointer Trail */}
           <MatrixPointerTrailOverlay dark={darkMode} />
 
-          {/* Crimson Reach Studio Calibration Splash Overlay */}
+          {/* Simple Loading Screen */}
           {isCalibrating && (
-            <div className="fixed inset-0 z-[100] bg-[#070506]/95 backdrop-blur-xl flex items-center justify-center p-6 font-mono-code">
-              <div className="w-full max-w-lg rounded-2xl border border-rose-500/45 bg-[#100609] p-6 sm:p-8 space-y-6 shadow-[0_0_55px_rgba(225,29,72,0.3)]">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <BlueprintLogo size="sm" dark={true} />
-                    <div>
-                      <p className="text-xs font-bold text-rose-400">
-                        CRIMSON_REACH // STUDIO v1.0
-                      </p>
-                      <p className="text-[10px] text-rose-200/60">
-                        PORTFOLIO ENGINE INITIALIZATION
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsCalibrating(false)}
-                    className="px-3 py-1 rounded-full border border-rose-500/40 text-[10px] text-rose-200 hover:bg-rose-600 hover:text-white transition-colors"
-                  >
-                    [SKIP]
-                  </button>
-                </div>
-
-                <div className="space-y-2 text-xs min-h-[132px]">
-                  {CALIBRATION_STEPS.slice(0, visibleStepsCount).map((step, i) => (
-                    <div key={step.code} className="flex items-start gap-2.5">
-                      <span className="text-amber-400 font-bold shrink-0">[{step.code}]</span>
-                      <span
-                        className={
-                          i === visibleStepsCount - 1
-                            ? "text-stone-100"
-                            : "text-rose-200/65"
-                        }
-                      >
-                        {step.text}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="space-y-2">
-                  <div className="w-full h-2 rounded-full bg-rose-950 overflow-hidden border border-rose-500/30">
-                    <div
-                      className="h-full bg-gradient-to-r from-rose-600 to-amber-400 transition-all duration-150"
-                      style={{ width: `${calProgress}%` }}
-                    />
-                  </div>
-                  <div className="flex justify-between text-[10px] text-rose-300/75">
-                    <span>LOADING AGENCY DOSSIER...</span>
-                    <span className="text-amber-400 font-bold">{calProgress}%</span>
-                  </div>
-                </div>
+            <div className="fixed inset-0 z-[100] bg-[#070506] flex flex-col items-center justify-center p-6 gap-5">
+              <BlueprintLogo size="lg" dark={true} />
+              <div className="text-center space-y-1">
+                <p className="font-display font-bold text-lg tracking-tight text-white">
+                  Kenth Repono
+                </p>
+                <p className="font-mono-code text-[11px] text-rose-300/70">
+                  Portfolio · {calProgress}%
+                </p>
               </div>
+              <div className="w-48 h-1 rounded-full bg-rose-950/80 overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-150"
+                  style={{ width: `${calProgress}%` }}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsCalibrating(false)}
+                className="font-mono-code text-[10px] text-stone-400 hover:text-rose-300 transition-colors"
+              >
+                Skip
+              </button>
             </div>
           )}
 
