@@ -1811,11 +1811,6 @@ import React, { useState, useEffect, useRef } from "react";
 
               <div className="pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-8 space-y-6 min-w-0">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-400 font-mono-code text-xs">
-                    <Icon name="compass" className="w-3.5 h-3.5 shrink-0" />
-                    <span>CRIMSON DARK AGENCY EDITION · 2026</span>
-                  </div>
-
                   <h1 className="font-display font-extrabold text-4xl sm:text-6xl md:text-[5.25rem] leading-[1.03] tracking-tight crimson-glow break-words">
                     Kenth{" "}
                     <span className="bg-gradient-to-r from-rose-400 via-rose-500 to-amber-300 bg-clip-text text-transparent">
