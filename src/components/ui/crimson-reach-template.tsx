@@ -1807,10 +1807,6 @@ import React, { useState, useEffect, useRef } from "react";
                   <span>·</span>
                   <span>BSIT · Year 3</span>
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
-                  <span>Looking for an internship</span>
-                </div>
               </div>
 
               <div className="pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -2040,14 +2036,6 @@ import React, { useState, useEffect, useRef } from "react";
                         <span className="col-span-8 font-medium">{row.value}</span>
                       </div>
                     ))}
-                  </div>
-
-                  <div className="space-y-2">
-                    <p className="font-mono-code text-xs text-amber-400">&gt; Usually working in</p>
-                    <p className="font-mono-code text-xs leading-relaxed opacity-90">
-                      React / Next.js / TypeScript / Node.js / Python / Tailwind CSS / MongoDB /
-                      PostgreSQL / Figma / Git
-                    </p>
                   </div>
                 </div>
               </div>
