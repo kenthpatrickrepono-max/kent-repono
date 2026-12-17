@@ -2346,18 +2346,6 @@ import React, { useState, useEffect, useRef } from "react";
                     {currentProject.description}
                   </p>
 
-                  <div className="pt-2">
-                    <a
-                      href={currentProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-600/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 font-mono-code text-xs font-bold transition-all"
-                    >
-                      <span>Source on GitHub</span>
-                      <Icon name="arrowUpRight" className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-
                   <div className="pt-4 border-t border-rose-500/20 space-y-3">
                     <div className="flex items-center gap-1.5 max-w-xs">
                       {filteredProjects.map((proj, idx) => (
