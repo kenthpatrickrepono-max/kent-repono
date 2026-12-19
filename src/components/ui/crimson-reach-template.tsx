@@ -1381,7 +1381,31 @@ import React, { useState, useEffect, useRef } from "react";
       });
       const [certStartIndex, setCertStartIndex] = useState(0);
       const [selectedCert, setSelectedCert] = useState(null);
+      const [selectedTourPhotoIndex, setSelectedTourPhotoIndex] = useState(null);
       const [showResumeModal, setShowResumeModal] = useState(false);
+
+      const TOUR_GALLERY_PHOTOS = [
+        {
+          src: "/images/tour/jairosoft-jit.jpg",
+          title: "Jairosoft, Inc. (JIT)",
+          caption: "Stop 02 · Morning company visit",
+        },
+        {
+          src: "/images/tour/lunch-buffet101.jpg",
+          title: "Buffet 101, SM Lanang",
+          caption: "Stop 03 · Lunch break with classmates",
+        },
+        {
+          src: "/images/tour/pldt-innolab.jpg",
+          title: "PLDT InnoLab",
+          caption: "Stop 04 · Industry presentation",
+        },
+        {
+          src: "/images/tour/vitro-davao.jpg",
+          title: "VITRO Davao · ePLDT",
+          caption: "Stop 04 · Hyperscale data center tour",
+        },
+      ];
       const [activeStopIndex, setActiveStopIndex] = useState(0);
       const [contactForm, setContactForm] = useState({
         name: "",
@@ -2931,45 +2955,38 @@ import React, { useState, useEffect, useRef } from "react";
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                  {[
-                    {
-                      src: "/images/tour/jairosoft-jit.jpg",
-                      title: "Jairosoft, Inc. (JIT)",
-                      caption: "Stop 02 · Morning company visit",
-                    },
-                    {
-                      src: "/images/tour/lunch-buffet101.jpg",
-                      title: "Buffet 101, SM Lanang",
-                      caption: "Stop 03 · Lunch break with classmates",
-                    },
-                    {
-                      src: "/images/tour/pldt-innolab.jpg",
-                      title: "PLDT InnoLab",
-                      caption: "Stop 04 · Industry presentation",
-                    },
-                    {
-                      src: "/images/tour/vitro-davao.jpg",
-                      title: "VITRO Davao · ePLDT",
-                      caption: "Stop 04 · Hyperscale data center tour",
-                    },
-                  ].map((photo) => (
+                  {TOUR_GALLERY_PHOTOS.map((photo, idx) => (
                     <figure
                       key={photo.src}
-                      className={`group rounded-2xl border overflow-hidden backdrop-blur-md ${
+                      onClick={() => setSelectedTourPhotoIndex(idx)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedTourPhotoIndex(idx);
+                        }
+                      }}
+                      className={`cursor-pointer group rounded-2xl border overflow-hidden backdrop-blur-md transition-all ${
                         darkMode
-                          ? "border-rose-500/25 bg-[#100609]/75"
-                          : "border-rose-200 bg-white/85"
+                          ? "border-rose-500/25 bg-[#100609]/75 hover:border-rose-500"
+                          : "border-rose-200 bg-white/85 hover:border-rose-600"
                       }`}
                     >
-                      <div className="aspect-[4/3] w-full overflow-hidden bg-black/50">
+                      <div className="aspect-[4/3] w-full overflow-hidden bg-black/50 relative">
                         <img
                           src={photo.src}
                           alt={photo.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
+                        <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-mono-code text-rose-200 opacity-0 group-hover:opacity-100 transition-opacity border border-rose-500/35">
+                          View
+                        </span>
                       </div>
                       <figcaption className="p-4 space-y-1">
-                        <p className="font-display text-sm font-bold">{photo.title}</p>
+                        <p className="font-display text-sm font-bold group-hover:text-rose-400 transition-colors">
+                          {photo.title}
+                        </p>
                         <p className="font-mono-code text-[10px] text-rose-400">{photo.caption}</p>
                       </figcaption>
                     </figure>
@@ -3203,6 +3220,94 @@ import React, { useState, useEffect, useRef } from "react";
               </button>
             </div>
           </footer>
+
+          {/* ================= TOUR PHOTO LIGHTBOX MODAL ================= */}
+          {selectedTourPhotoIndex !== null && TOUR_GALLERY_PHOTOS[selectedTourPhotoIndex] && (
+            <div
+              className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+              onClick={() => setSelectedTourPhotoIndex(null)}
+            >
+              <div
+                className={`w-full max-w-4xl rounded-2xl border p-5 sm:p-6 space-y-4 shadow-[0_0_55px_rgba(225,29,72,0.3)] ${
+                  darkMode
+                    ? "border-rose-500/45 bg-[#100609] text-stone-100"
+                    : "border-rose-300 bg-white text-stone-900"
+                }`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span className="font-mono-code text-[11px] text-rose-400">
+                      {String(selectedTourPhotoIndex + 1).padStart(2, "0")} /{" "}
+                      {String(TOUR_GALLERY_PHOTOS.length).padStart(2, "0")} ·{" "}
+                      {TOUR_GALLERY_PHOTOS[selectedTourPhotoIndex].caption}
+                    </span>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl mt-0.5">
+                      {TOUR_GALLERY_PHOTOS[selectedTourPhotoIndex].title}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTourPhotoIndex(null)}
+                    aria-label="Close photo"
+                    className="p-2 rounded-full border border-rose-500/35 hover:border-rose-400"
+                  >
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div
+                  className={`rounded-xl overflow-hidden border ${
+                    darkMode
+                      ? "bg-[#070506] border-rose-500/25"
+                      : "bg-rose-50/70 border-rose-200"
+                  }`}
+                >
+                  <img
+                    src={TOUR_GALLERY_PHOTOS[selectedTourPhotoIndex].src}
+                    alt={TOUR_GALLERY_PHOTOS[selectedTourPhotoIndex].title}
+                    className="w-full h-auto max-h-[72vh] object-contain mx-auto"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedTourPhotoIndex(
+                        (selectedTourPhotoIndex - 1 + TOUR_GALLERY_PHOTOS.length) %
+                          TOUR_GALLERY_PHOTOS.length
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border font-mono-code text-xs ${
+                      darkMode
+                        ? "border-rose-500/35 hover:border-rose-400"
+                        : "border-rose-300 hover:border-rose-600"
+                    }`}
+                  >
+                    <Icon name="chevronLeft" className="w-3.5 h-3.5" />
+                    <span>Previous</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedTourPhotoIndex(
+                        (selectedTourPhotoIndex + 1) % TOUR_GALLERY_PHOTOS.length
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border font-mono-code text-xs ${
+                      darkMode
+                        ? "border-rose-500/35 hover:border-rose-400"
+                        : "border-rose-300 hover:border-rose-600"
+                    }`}
+                  >
+                    <span>Next</span>
+                    <Icon name="chevronRight" className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* ================= CERTIFICATE INSPECTION MODAL ================= */}
           {selectedCert && (
